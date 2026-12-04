@@ -405,6 +405,8 @@ const void *UPDATE_DELEGATE_KEY;
 - (void)switchBoolValueForObjectType:(NSInteger)type {
     
     NSString *key = [self.class.propertyEnumDict objectForKey:@(type)];
+    if (![self respondsToSelector:NSSelectorFromString(key)]) return;
+    
     NSObject *value = [self valueForKey:key];
     Class cls = [self.class classOfProperty:key forObjectClass:self.class];
     
