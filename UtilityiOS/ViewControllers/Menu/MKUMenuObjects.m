@@ -8,8 +8,6 @@
 
 #import "MKUMenuObjects.h"
 
-static NSInteger const MKU_MENU_ITEM_VC_TYPE_NONE = -1;
-
 @implementation MKUMenuObjects
 
 @end

@@ -111,7 +111,7 @@ static char MENU_OBJECTS_KEY;
     MKUMenuItemObject *obj = [self menuObjectAtIndexPath:indexPath];
     UIViewController *nextViewController;
     
-    if ([obj.VCClass instancesRespondToSelector:@selector(initWithMKUType:)]) {
+    if ([obj.VCClass instancesRespondToSelector:@selector(initWithMKUType:)] && MKU_MENU_ITEM_VC_TYPE_NONE < obj.type) {
         nextViewController = [[obj.VCClass alloc] initWithMKUType:obj.type];
     }
     else {

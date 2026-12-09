@@ -10,6 +10,8 @@
 #import "ActionObject.h"
 #import "MKUMenuProtocols.h"
 
+static NSInteger const MKU_MENU_ITEM_VC_TYPE_NONE = -1000;
+
 @interface MKUMenuObjects : MKUModel
 
 @end
