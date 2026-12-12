@@ -17,6 +17,20 @@
 @protocol MKUFieldModelDelegate;
 @protocol MKUStepperFieldViewDelegate;
 
+@protocol MKUModelIDProtocol <NSObject>
+
+@required
++ (instancetype)objectWithID:(NSNumber *)ID;
+
+@end
+
+@protocol MKUModelDescriptionProtocol <NSObject>
+
+@required
++ (instancetype)objectWithDescription:(NSString *)str;
+
+@end
+
 @protocol MKUFieldModelProtocol <NSCopying, TextFieldDelegate, TextViewDelegate, MKUStepperFieldViewDelegate>
 
 @required
@@ -142,11 +156,10 @@
 @end
 
 
-@interface MKUModelID : MKUFieldModel
+@interface MKUModelID : MKUFieldModel <MKUModelIDProtocol>
 /** @brief By convention, COUNT is used for ID in propertyEnumDictionary and *ValidationObjectTypes, but it can have any other value. */
 @property (nonatomic, strong) NSNumber *ID;
 
-+ (instancetype)objectWithID:(NSNumber *)ID;
 - (BOOL)hasID;
 
 @end
